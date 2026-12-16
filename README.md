@@ -937,26 +937,15 @@ Every contribution, no matter how small, helps keep the project alive. Thank you
 
 ## 📚 **Citation**
 
-If you use PseudoScope in your research, please cite the software record and the associated manuscript.
-
-### Manuscript
+If you use PseudoScope in your research, please cite the software record.
 
 > Beckley B. **Building a *Pseudomonas aeruginosa* genomic epidemiology resource: insights from 500 isolates analyzed with the PseudoScope pipeline and implications for the ARGUS database.** Zenodo; 2026. doi:10.5281/zenodo.25288385
 
 ### BibTeX
 
 ```bibtex
-@software{beckley2026pseudoscope,
-  author    = {Beckley, Brown and Amarh, Vincent},
-  title     = {PseudoScope: a species-specific bioinformatics suite for rapid and accessible Pseudomonas aeruginosa genomic analysis},
-  year      = {2026},
-  publisher = {Zenodo},
-  version   = {1.3.0},
-  doi       = {10.5281/zenodo.25288385},
-  url       = {https://doi.org/10.5281/zenodo.25288385}
-}
 
-@misc{beckley2026argus,
+@software{beckley2026argus,
   author       = {Beckley, Brown},
   title        = {Building a Pseudomonas aeruginosa genomic epidemiology resource: insights from 500 isolates analyzed with the PseudoScope pipeline and implications for the ARGUS database},
   year         = {2026},
