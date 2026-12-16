@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/bbeckley-hub/pseudoscope/main/pseudoscope.png" alt="PseudoScope Banner" width="100%">
 </p>
@@ -26,6 +25,7 @@
 ![Conda Downloads](https://img.shields.io/conda/dn/bioconda/pseudoscope?label=Conda%20Downloads)
 
 [![Documentation](https://img.shields.io/badge/docs-mkdocs-526CFE?logo=materialformkdocs)](https://bbeckley-hub.github.io/pseudoscope)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25288385.svg)](https://doi.org/10.5281/zenodo.25288385)
 [![Last Commit](https://img.shields.io/github/last-commit/bbeckley-hub/pseudoscope)](https://github.com/bbeckley-hub/pseudoscope/commits)
 [![Contributors](https://img.shields.io/github/contributors/bbeckley-hub/pseudoscope)](https://github.com/bbeckley-hub/pseudoscope/graphs/contributors)
 [![Security: bandit](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
@@ -36,6 +36,7 @@
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/bbeckley-hub/pseudoscope/tests)
 
 [![Try Web Version](https://img.shields.io/badge/🌐-Try%20PseudoScope%20Web-4285F4?logo=googlechrome&logoColor=white)](https://eskape.bio)
+[![PSEUDA](https://img.shields.io/badge/-PSEUDA%20Live-6A1B9A?logo=databricks&logoColor=white)](https://argus-db.org/pseuda/)
 [![Carbapenemase](https://img.shields.io/badge/Detects-OXA%20%7C%20IMP%20%7C%20VIM%20%7C%20NDM%20%7C%20KPC-00BCD4.svg)](#)
 [![Serotyping](https://img.shields.io/badge/O--Antigen-PAST%20serotyping-673AB7.svg)](#)
 [![AI Ready](https://img.shields.io/badge/AI-Ready%20Reports-00C853.svg)](#-ai-disclosure)
@@ -47,9 +48,10 @@
 [![GitHub Stars](https://img.shields.io/github/stars/bbeckley-hub/pseudoscope)](https://github.com/bbeckley-hub/pseudoscope/stargazers)
 [![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Profile-4285F4?style=flat&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=CYNOsqIAAAAJ&hl=en)
 
-**Two ways to use PseudoScope:**
+**Ways to use PseudoScope:**
 🖥️ **Command-line tool** for high-throughput, local analysis
 🌐 **PseudoScope Web** for non-bioinformaticians, at [https://eskape.bio](https://eskape.bio)
+ **PSEUDA** for genome retrieval and surveillance, live at [https://argus-db.org/pseuda/](https://argus-db.org/pseuda/)
 
 </div>
 
@@ -63,6 +65,7 @@
 - [📊 Sample Reports](#-sample-reports)
 - [🔥 Feature Deep-Dives](#-feature-deep-dives)
 - [🌐 PseudoScope Web Platform](#-pseudoscope-web-platform)
+- [ PSEUDA: Genome Retrieval for *P. aeruginosa*](#️-pseuda-genome-retrieval-for-p_aeruginosa)
 - [⚡ Quick Start](#-quick-start)
 - [🔧 Installation](#-installation)
 - [🐳 Docker & Singularity](#-docker--singularity)
@@ -70,7 +73,6 @@
 - [🔍 Core Analytical Modules](#-core-analytical-modules)
 - [⚙️ Database Management](#️-database-management)
 - [❓ Not Happy? Try These Alternatives](#-not-happy-try-these-alternatives)
-- [🌐 Part of the ESKAPE Web Tools Suite](#-part-of-the-eskape-web-tools-suite)
 - [🔮 Future Development](#-future-development)
 - [❓ FAQ](#-faq)
 - [🐛 Troubleshooting](#-troubleshooting)
@@ -86,15 +88,20 @@
 
 ## 🎉 **What's New in v1.3.0**
 
-### PSEUDA is in development
+### PSEUDA is now live
 
-**PSEUDA (Pseudomonas Unified Epidemiological Database)** is our answer to the "how do I find the genomes I actually need?" problem in *P. aeruginosa* surveillance. It follows the same model as [SAURUS](https://bbeckley-hub.github.io/saurus/) for *S. aureus*.
+**PSEUDA (Pseudomonas aeruginosa Surveillance, Epidemiology & Unified Data Atlas)** is live at [https://argus-db.org/pseuda/](https://argus-db.org/pseuda/). It is our answer to the "how do I find the genomes I actually need?" problem in *P. aeruginosa* surveillance, and follows the same model as [SAURUS](https://saurus-db.org/) for *S. aureus*.
 
-The common query: all ST235 bloodstream isolates from Asia collected after 2020, carrying *bla*KPC and exoU. Today that means downloading multiple compressed tables, writing join scripts, and cross-referencing typing against metadata. PSEUDA will turn it into a filter form. Click, filter, export an accession list ready for `datasets download genome accession --inputfile list.txt`.
+The current release (v0.2.1) indexes **59,404 public *P. aeruginosa* genomes** from **118 countries**, with **3,184 Pasteur MLST sequence types**, **13 O-antigen serotypes**, **70 AMR gene families**, **44 virulence families**, and assembly QC (CheckM, BUSCO, N50, GC%) alongside country, isolation source, host, and collection year. No installation, no login, no cost.
 
-The interface will run entirely over HTTPS on GitHub Pages. No installation, no account, no API key.
+A command-line sibling, [`pseuda`](https://github.com/bbeckley-hub/pseuda-cli) (v0.1.0), is also available:
 
-**Status:** under active development. Progress at [bbeckley-hub.github.io/pseuda](https://bbeckley-hub.github.io/pseuda/). Meanwhile, the CLI already runs species confirmation, typing, resistance, virulence, and MGE profiling end to end on any *P. aeruginosa* assembly you provide.
+```bash
+pip install pseuda-cli
+pseuda --st 235 --source blood -o st235_blood.txt
+```
+
+**Status:** live. Gene-based genome retrieval and SRA run IDs are the next releases.
 
 ### v1.3.0 improvements
 
@@ -129,6 +136,7 @@ The interface will run entirely over HTTPS on GitHub Pages. No installation, no 
 - Automatic carbapenemase and ESBL classification with dual-caller consensus.
 - Report-level control to keep disk usage flat on large batches.
 - A web interface for users who do not live in a terminal.
+- PSEUDA, a genome retrieval atlas built on the same data model, at [https://argus-db.org/pseuda/](https://argus-db.org/pseuda/).
 
 **Built for:** clinical labs, reference centres, outbreak investigations, genomic surveillance networks, and any group doing routine *P. aeruginosa* typing.
 
@@ -322,6 +330,51 @@ PseudoScope is part of the **ESKAPE AMR Platform**, a unified web suite for spec
 > 📦 **Web repository:** [https://github.com/bbeckley-hub/eskape-web-platform](https://github.com/bbeckley-hub/eskape-web-platform)
 
 *Note: the web version caps uploads at 10 files per job. Larger datasets need the CLI.*
+
+---
+
+##  **PSEUDA: Genome Retrieval for *P. aeruginosa***
+
+**PSEUDA (Pseudomonas aeruginosa Surveillance, Epidemiology & Unified Data Atlas)** is live at **[https://argus-db.org/pseuda/](https://argus-db.org/pseuda/)**.
+
+It answers the question PseudoScope cannot: *which genomes do I need?* PSEUDA is a browsable, filterable atlas of public *P. aeruginosa* genomes with typing, resistance, virulence, QC, and epidemiological metadata.
+
+**Current release (v0.2.1):**
+
+| Metric | Value |
+|---|---|
+| Genomes | **59,404** |
+| Countries | **118** |
+| Isolation source categories | **22** |
+| Pasteur MLST sequence types | **3,184** |
+| O-antigen serotypes | **13** |
+| AMR gene families | **70** |
+| Virulence families | **44** |
+| CheckM-validated assemblies | **22,631** |
+| Collection years | 1900–2026 |
+
+**What you can do:**
+
+- **Browse modules.** MLST for sequence types, PAST for O-antigen serotypes, AMR and Virulence for gene content, Geography for metadata and QC.
+- **Combine filters.** For example, ST235 + O11 + *bla*VIM + China. Every page carries country, source, and CheckM alongside the typing data.
+- **Export accessions.** Click Accessions to download a plain-text list of matching genome accession IDs.
+- **Download genomes.** Feed the list to NCBI: `datasets download genome accession --inputfile list.txt`.
+
+**Gene-based genome retrieval** (pick up to 5 AMR, virulence, or plasmid replicon genes; Match ANY or Match ALL; export the accession list) is coming in the next release.
+
+**Command-line sibling:** [`pseuda`](https://github.com/bbeckley-hub/pseuda-cli) v0.1.0 queries the same merged dataset without a browser.
+
+```bash
+pip install pseuda-cli
+
+pseuda --st 235 --source blood -o st235_blood.txt
+pseuda --oserotype O11 --gene blaVIM -o o11_vim.txt
+```
+
+PSEUDA is part of the **ARGUS** family: SAURUS for *S. aureus*, ECLIPSE for *E. coli*, ABYSS for *A. baumannii*, KLEOS for *K. pneumoniae*, PSEUDA for *P. aeruginosa*, EMPIRE for *E. faecium*, and ENTROPY for *Enterobacter*.
+
+> 📖 **PSEUDA documentation:** [https://argus-db.org/pseuda/](https://argus-db.org/pseuda/)
+> 🧬 **PSEUDA CLI:** [https://github.com/bbeckley-hub/pseuda-cli](https://github.com/bbeckley-hub/pseuda-cli)
 
 ---
 
@@ -765,25 +818,11 @@ Each has its own strengths. PseudoScope focuses on speed, local execution, and *
 
 ---
 
-## 🌐 **Part of the ESKAPE Web Tools Suite**
-
-PseudoScope is one of a growing collection of species-optimized pipelines for the ESKAPE pathogens plus *E. coli*: *Enterococcus faecium*, *Staphylococcus aureus*, *Klebsiella pneumoniae*, *Acinetobacter baumannii*, *Pseudomonas aeruginosa*, and *Enterobacter* species. Other tools in development:
-
-- **StaphScope** for *S. aureus* (MLST, spa, SCCmec, agr, capsule)
-- **Kleboscope** for *K. pneumoniae* (MLST, K/O typing, AMR)
-- **AcinetoScope** for *A. baumannii* (MLST, OCL typing)
-- **EnteroMark** for *Enterococcus* (van typing, MLST)
-- **EcoliTyper** for *E. coli* (serotyping, MLST)
-
-A unified web interface is live at [https://eskape.bio](https://eskape.bio). Upload a FASTA, pick a species, run the analysis without installing anything locally.
-
----
-
 ## 🔮 **Future Development**
 
 Planned features for 2026 and 2027:
 
-- **PSEUDA** (browser-based genome retrieval for *P. aeruginosa*). Filter by MLST, O-type, carbapenemase profile, AMR genes, geography, isolation source. Click, filter, export. [bbeckley-hub.github.io/pseuda](https://bbeckley-hub.github.io/pseuda/)
+- **PSEUDA enhancements.** Gene-based genome retrieval (up to 5 genes, Match ANY/ALL), SRA run IDs linking each genome to raw reads, and continued typing-coverage expansion. Live at [argus-db.org/pseuda](https://argus-db.org/pseuda/).
 - **Raw read support.** Direct FASTQ analysis with integrated assembly.
 - **Lineage database.** Curated reference panel with HA-MRSA/CA-MRSA equivalents for *P. aeruginosa* epidemic lineages.
 - **Machine learning module.** Outbreak prediction and phenotype inference.
@@ -817,6 +856,9 @@ mobileOG-db is 350 MB of protein families. DIAMOND is fast, but the database is 
 **What is the difference between `--pull-mlst-db` and `--update-mlst-db`?**
 `--pull-mlst-db` downloads a pre-built snapshot from GitHub. No API key. Fast.
 `--update-mlst-db` fetches the current Pasteur scheme from PubMLST via mlstdb. Requires an API key. Slower, but guarantees you have the newest allele variants.
+
+**What is PSEUDA, and how is it different from PseudoScope?**
+PseudoScope analyses the genomes you give it. PSEUDA is a browseable atlas of *public* genomes, so you can find the genomes you need before running PseudoScope. It is live at [argus-db.org/pseuda](https://argus-db.org/pseuda/).
 
 ---
 
@@ -895,20 +937,42 @@ Every contribution, no matter how small, helps keep the project alive. Thank you
 
 ## 📚 **Citation**
 
-A peer-reviewed publication for PseudoScope is in preparation. Until then, please cite the repository:
+If you use PseudoScope in your research, please cite the software record and the associated manuscript.
+
+### Manuscript
+
+> Beckley B. **Building a *Pseudomonas aeruginosa* genomic epidemiology resource: insights from 500 isolates analyzed with the PseudoScope pipeline and implications for the ARGUS database.** Zenodo; 2026. doi:10.5281/zenodo.25288385
+
+### BibTeX
 
 ```bibtex
 @software{beckley2026pseudoscope,
-  author = {Brown Beckley and Vincent Amarh},
-  title = {PseudoScope: a species-specific bioinformatics suite for rapid and accessible Pseudomonas aeruginosa genomic analysis},
-  year = {2026},
-  publisher = {GitHub},
-  url = {https://github.com/bbeckley-hub/pseudoscope},
-  version = {1.3.0}
+  author    = {Beckley, Brown and Amarh, Vincent},
+  title     = {PseudoScope: a species-specific bioinformatics suite for rapid and accessible Pseudomonas aeruginosa genomic analysis},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.3.0},
+  doi       = {10.5281/zenodo.25288385},
+  url       = {https://doi.org/10.5281/zenodo.25288385}
+}
+
+@misc{beckley2026argus,
+  author       = {Beckley, Brown},
+  title        = {Building a Pseudomonas aeruginosa genomic epidemiology resource: insights from 500 isolates analyzed with the PseudoScope pipeline and implications for the ARGUS database},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25288385},
+  url          = {https://doi.org/10.5281/zenodo.25288385}
 }
 ```
 
-**Integrated tools.** Please also cite the original authors of MLST, ABRicate, pasty, AMRFinderPlus, PubMLST, CARD, ResFinder, VFDB, and others. Full list below.
+### Validation cohort
+
+PseudoScope has been validated on **50,000+ publicly sequenced *P. aeruginosa* genomes**. The manuscript above demonstrates its utility on a curated 500-isolate cohort, providing epidemiological insight beyond the public reference set and serving as the analytical engine for the **ARGUS** resource ([argus-db.org/pseuda](https://argus-db.org/pseuda/)).
+
+### Integrated tools
+
+Please also cite the original authors of MLST, ABRicate, pasty, AMRFinderPlus, PubMLST, CARD, ResFinder, VFDB, and others. Full list below.
 
 ---
 
@@ -1199,7 +1263,7 @@ PseudoScope invokes external tools installed as Conda dependencies. Each tool is
 |---|---|
 | 🖥️ **Command line** | For high-throughput, local analysis |
 | 🌐 **PseudoScope Web** | For non-bioinformaticians at [https://eskape.bio](https://eskape.bio) |
-| 🧬 **PSEUDA** (in development) | Genome retrieval for *P. aeruginosa* at [bbeckley-hub.github.io/pseuda](https://bbeckley-hub.github.io/pseuda/) |
+|  **PSEUDA** | Genome retrieval for *P. aeruginosa*, live at [https://argus-db.org/pseuda/](https://argus-db.org/pseuda/) |
 
 [![Get Started](https://img.shields.io/badge/GET_STARTED-Now-green?style=for-the-badge&logo=conda)](https://github.com/bbeckley-hub/pseudoscope#-quick-start)
 [![Try Web Version](https://img.shields.io/badge/TRY_WEB_VERSION-Here-blue?style=for-the-badge&logo=html5)](https://eskape.bio)
